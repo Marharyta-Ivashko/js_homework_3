@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // Запитай у користувача його вік і визначи, ким він є: дитиною (0-11), підлітком (12-17), дорослим (18_59) або пенсіонером (60 ...), передбач можливість введення невірних даних.
+    let age = Number(prompt("Вкажіть Ваш вік", ""));
+    if (age >= 0 && age <= 11) {
+      alert("Ви дитина!");
+    } else if (age >= 12 && age <= 17) {
+      alert("Ви підліток!");
+    } else if (age >= 18 && age <= 59) {
+      alert("Ви дорослий!")
+    } else if (age >= 60) {
+      alert("Пенсіонер");
+    } else {
+      alert("Помилка");
+    }
+  </script>
+  <script>
+    //Запитай у користувача число від 0 до 9 і виведи йому спецсимвол, який розташований на цій клавіші (1 !, 2 @, 3 # і т. д).
+    const numbers = Number(prompt("Введіть число від 0 до 9:"));
+    switch (numbers) {
+      case 1:
+        alert("!");
+        break
+      case 2:
+        alert("@");
+        break
+      case 3:
+        alert("#");
+        break
+      case 4:
+        alert("$");
+        break
+      case 5:
+        alert("%");
+        break
+      case 6:
+        alert("^");
+        break
+      case 7:
+        alert("&");
+        break
+      case 8:
+        alert("*");
+        break
+      case 9:
+        alert("(");
+        break
+      case 0:
+        alert(")");
+        break;
+      default:
+        alert("Ви ввели число не з діапазону 0-9 або не число");
+    }
+  </script>
+  <script>
+    // Підрахуй суму всіх чисел в заданому користувачем діапазоні.
+    let start = Number(prompt("Введіть початок діапазону:", ""));
+    let end = Number(prompt("Введіть кінець діапазону:", ""));
+
+    if (isNaN(start) || isNaN(end)) {
+      alert("Помилка! Ви ввели текст замість чисел. Спробуйте ще раз.");
+    } else {
+      let sum = 0;
+      let min = Math.min(start, end);
+      let max = Math.max(start, end);
+      for (let i = min; i <= max; i++) {
+        sum += i;
+      }
+      alert(`Сума чисел від ${min} до ${max} дорівнює: ${sum}`);
+    }
+
+  </script>
+  <script>
+    //Запитай у користувача два числа і знайди найбільший спільний дільник
+    let num1 = Number(prompt("Введіть перше число:", ""));
+    let num2 = Number(prompt("Введіть друге число:", ""));
+    let min = Math.min(num1, num2);
+
+    for (let i = min; i > 0; i--) {
+      if (num1 % i === 0 && num2 % i === 0) {
+        alert(`Найбільший спільний дільник чисел ${num1} і ${num2}  — ${i}`);
+        break;
+      }
+    }
+  </script>
+  <script>
+    //Запитай у користувача число і виведи всі дільники цього числа.
+    let num = Number(prompt("Введіть число, дільники якого Ви хочете знати:", ""));
+    let dividers = "";
+
+    for (let i = 1; i <= num; i++) {
+      if (num % i === 0) {
+        dividers += i + " ";
+      }
+    }
+
+    alert(`Дільники числа ${num} — це: ${dividers}`);
+  </script>
+  <script>
+    //Запитай у користувача п’ятирозрядне число і визначи, чи є воно паліндромом.
+    let num5 = prompt("Введіть п’ятирозрядне число:", "");
+console.log(num5);
+    if (num5.length === 5 && !isNaN(num)) {
+      let reversed = num5.split("").reverse().join("");
+      if (num5 === reversed) {
+        alert(`Число ${num5} є паліндромом`);
+      } else {
+        alert(`Число ${num5} не є паліндромом`);
+      }
+    }
+  </script>
+  <script>
+    /* Запитай у користувача суму покупки і виведи суму до оплати зі знижкою:
+від 200 до 300 - знижка буде 3%; 
+від 300 до 500 - 5%;
+від 500 і вище - 7%.*/
+
+    let sum = Number(prompt("Введіть суму покупки:", ""));
+    let discount = 0;
+
+    if (sum >= 200 && sum < 300) {
+      discount = 0.03;
+    } else if (sum >= 300 && sum < 500) {
+      discount = 0.05;
+    } else if (sum >= 500) {
+      discount = 0.07;
+    }
+
+    let finalSum = sum - (sum * discount);
+
+    alert(`Сума покупки: ${sum} 
+Знижка: ${discount * 100}% 
+До оплати: ${finalSum}`);
+  </script>
+</body>
+
+</html>
